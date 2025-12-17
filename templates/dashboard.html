@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Interview Panel{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Welcome, {{ user.first_name }}!</h1>
+    <p>Role: <strong>{{ user.role|title }}</strong></p>
+</div>
+
+{% if user.role == 'student' %}
+    <div class="card">
+        <h2>Your Profile</h2>
+        {% if profile %}
+            <p><strong>Roll Number:</strong> {{ profile.roll_number }}</p>
+            <p><strong>Department:</strong> {{ profile.department }}</p>
+            <p><strong>CGPA:</strong> {{ profile.cgpa }}</p>
+            <p><strong>Skills:</strong> {{ profile.skills }}</p>
+            {% if profile.resume %}
+                <p><a href="{{ profile.resume.url }}" class="btn btn-secondary">Download Resume</a></p>
+            {% endif %}
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <h2>Schedule an Interview</h2>
+        <p>Browse available interviewers and schedule your interview sessions.</p>
+        <a href="#" class="btn btn-primary">Browse Interviewers</a>
+    </div>
+    
+    <div class="card">
+        <h2>Your Interviews</h2>
+        <p>View your scheduled interviews and feedback.</p>
+        <a href="#" class="btn btn-primary">View Interviews</a>
+    </div>
+
+{% elif user.role == 'interviewer' %}
+    <div class="card">
+        <h2>Your Profile</h2>
+        {% if profile %}
+            <p><strong>Company:</strong> {{ profile.company_name }}</p>
+            <p><strong>Designation:</strong> {{ profile.designation }}</p>
+            <p><strong>Experience:</strong> {{ profile.years_of_experience }} years</p>
+            <p><strong>Expertise:</strong> {{ profile.expertise }}</p>
+            <p><strong>Verification Status:</strong> 
+                {% if profile.is_verified %}
+                    <span style="color: green;">✓ Verified</span>
+                {% else %}
+                    <span style="color: orange;">Pending Verification</span>
+                {% endif %}
+            </p>
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <h2>Interview Requests</h2>
+        <p>View and respond to interview requests from students.</p>
+        <a href="#" class="btn btn-primary">View Requests</a>
+    </div>
+    
+    <div class="card">
+        <h2>Your Interviews</h2>
+        <p>View your conducted interviews and provide feedback.</p>
+        <a href="#" class="btn btn-primary">View Interviews</a>
+    </div>
+
+{% endif %}
+
+{% endblock %}

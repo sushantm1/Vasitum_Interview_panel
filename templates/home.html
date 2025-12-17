@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Interview Panel{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Welcome to Interview Panel</h1>
+    <p>A comprehensive platform to connect students with interviewers for interview practice and professional development.</p>
+    
+    <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+        <div style="text-align: center;">
+            <h3>For Students</h3>
+            <p>Practice interviews with experienced professionals, get feedback, and improve your interview skills.</p>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'student_register' %}" class="btn btn-primary">Register as Student</a>
+            {% else %}
+                <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
+            {% endif %}
+        </div>
+        
+        <div style="text-align: center;">
+            <h3>For Interviewers</h3>
+            <p>Conduct interviews with students, provide valuable feedback, and help shape the next generation of professionals.</p>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'interviewer_register' %}" class="btn btn-primary">Register as Interviewer</a>
+            {% else %}
+                <a href="{% url 'dashboard' %}" class="btn btn-primary">Go to Dashboard</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% if not user.is_authenticated %}
+<div class="card">
+    <h2>Already have an account?</h2>
+    <p><a href="{% url 'login' %}">Login here</a></p>
+</div>
+{% endif %}
+{% endblock %}
